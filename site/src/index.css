@@ -52,7 +52,8 @@
   a:hover { text-decoration-thickness: 2px; }
   :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .cartao :focus-visible { outline-color: var(--color-ink); }
-  section[id] { scroll-margin-top: 20px; }
+  /* o menu fixo tem ~60px: sem isso ele cobriria o título da seção ao clicar no link */
+  section[id], footer[id] { scroll-margin-top: 80px; }
 
   /* partes do navegador que também carregam o design */
   ::selection { background: #fff; color: #000; }
@@ -60,6 +61,30 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
+}
+
+/* entrada da capa: acontece uma vez, ao carregar; o atraso vem de --d */
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.entra {
+  animation: entrada 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+/* a seta de "role" balança só 3 vezes e para */
+@keyframes balanca {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+.seta-balanca {
+  animation: balanca 1.4s ease-in-out 3;
+  animation-delay: 1.9s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entra, .seta-balanca { animation: none; }
 }
 
 /* sombra suave para ler texto sobre as linhas claras do shader */
