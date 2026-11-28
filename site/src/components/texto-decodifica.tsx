@@ -29,8 +29,8 @@ interface Props {
 
 /**
  * Texto que "decodifica": começa como dígitos hex e vira o texto final, letra por letra.
- * Roda ao carregar (ou ao entrar na tela) e de novo ao passar o mouse. Leitores de tela
- * leem só o texto final, e quem pediu menos movimento no sistema vê o texto direto.
+ * Roda uma vez, ao carregar (ou ao entrar na tela); passar o mouse não faz nada. Leitores
+ * de tela leem só o texto final, e quem pediu menos movimento no sistema vê o texto direto.
  */
 export function TextoDecodifica({
   texto,
@@ -106,7 +106,7 @@ export function TextoDecodifica({
   }, [rodar, atrasoMs, aoEntrar, ativo, texto])
 
   return (
-    <span ref={raiz} className={className} style={style} onPointerEnter={() => rodar(0)}>
+    <span ref={raiz} className={className} style={style}>
       <span className="sr-only">{texto}</span>
       <span aria-hidden="true">{exibido}</span>
     </span>
