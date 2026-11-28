@@ -1,6 +1,5 @@
-import { Bot, Cpu, Gamepad2, Globe } from "lucide-react"
-import AnimatedCardStack, { type StackProject } from "@/components/ui/animate-card-animation"
 import { GlassFold } from "@/components/ui/glass-fold"
+import { ProjetosLista, type Projeto } from "@/components/projetos-lista"
 
 const GITHUB = "https://github.com/st4yrea1"
 
@@ -11,35 +10,30 @@ const areas = [
   { nome: "Marketing digital", texto: "Criativos, copy e funis de venda.", tecnologias: "Copywriting, tráfego pago" },
 ]
 
-// Textos de exemplo: troque pelos seus projetos reais.
-// Quando tiver capturas de tela, coloque o arquivo em `site/public/` e use `image: "projeto.png"`.
-const projetos: StackProject[] = [
+// Textos de exemplo: troque pelos seus projetos reais (nome, frase, tecnologias e link).
+const projetos: Projeto[] = [
   {
-    title: "Projeto 1",
-    description: "Descreva aqui o que ele faz e qual problema resolve.",
-    icon: <Globe />,
-    tags: ["TypeScript", "Next.js"],
+    nome: "Projeto 1",
+    descricao: "Descreva aqui o que ele faz e qual problema resolve.",
+    tecnologias: ["TypeScript", "Next.js"],
     href: GITHUB,
   },
   {
-    title: "Projeto 2",
-    description: "Descreva aqui o que ele faz e qual problema resolve.",
-    icon: <Gamepad2 />,
-    tags: ["Lua", "Roblox"],
+    nome: "Projeto 2",
+    descricao: "Descreva aqui o que ele faz e qual problema resolve.",
+    tecnologias: ["Lua", "Roblox"],
     href: GITHUB,
   },
   {
-    title: "Projeto 3",
-    description: "Descreva aqui o que ele faz e qual problema resolve.",
-    icon: <Cpu />,
-    tags: ["C++", "Assembly"],
+    nome: "Projeto 3",
+    descricao: "Descreva aqui o que ele faz e qual problema resolve.",
+    tecnologias: ["C++", "Assembly"],
     href: GITHUB,
   },
   {
-    title: "Projeto 4",
-    description: "Descreva aqui o que ele faz e qual problema resolve.",
-    icon: <Bot />,
-    tags: ["Python", "Bots"],
+    nome: "Projeto 4",
+    descricao: "Descreva aqui o que ele faz e qual problema resolve.",
+    tecnologias: ["Python", "Bots"],
     href: GITHUB,
   },
 ]
@@ -133,7 +127,7 @@ function Projetos() {
   return (
     <section id="projetos" className={gap}>
       <h2 className={h2}>Projetos</h2>
-      <AnimatedCardStack projects={projetos} />
+      <ProjetosLista projetos={projetos} />
     </section>
   )
 }

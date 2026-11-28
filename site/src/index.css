@@ -53,6 +53,10 @@
   :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .cartao :focus-visible { outline-color: var(--color-ink); }
   section[id] { scroll-margin-top: 20px; }
+
+  /* partes do navegador que também carregam o design */
+  ::selection { background: #fff; color: #000; }
+  html { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.35) transparent; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
