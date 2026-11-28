@@ -11,8 +11,16 @@ const areas = [
 // Projetos por vir. Quando um ficar pronto: troque o nome e a descrição, tire o `status`,
 // e coloque o link em `href` (aí o cartão inteiro vira um link para o projeto).
 const projetos: Projeto[] = [
-  { nome: "Projeto 1", descricao: "Mais detalhes em breve.", status: "Em breve" },
-  { nome: "Projeto 2", descricao: "Mais detalhes em breve.", status: "Em breve" },
+  {
+    nome: "MindDumper",
+    descricao: "Dumper que extrai offsets e patterns de jogos.",
+    status: "Ferramenta",
+  },
+  {
+    nome: "Agenda Flow",
+    descricao: "Aplicativo de agendamento de serviços para barbeiros.",
+    status: "Aplicativo",
+  },
   { nome: "Projeto 3", descricao: "Mais detalhes em breve.", status: "Em breve" },
 ]
 
