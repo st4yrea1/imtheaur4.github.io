@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* o site é sempre escuro: o variante dark: segue a classe .dark, não a configuração do sistema */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-paper: #f6f5f0;
   --color-bone: #ffffff;

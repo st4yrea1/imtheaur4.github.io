@@ -1,3 +1,5 @@
+import { Bot, Cpu, Gamepad2, Globe } from "lucide-react"
+import { BentoGrid, type BentoItem } from "@/components/ui/bento-grid"
 import { GlassFold } from "@/components/ui/glass-fold"
 
 const GITHUB = "https://github.com/st4yrea1"
@@ -9,10 +11,52 @@ const areas = [
   { nome: "Marketing digital", texto: "Criativos, copy e funis de venda.", tecnologias: "Copywriting, tráfego pago" },
 ]
 
-const projetos = [
-  { nome: "Projeto 1", texto: "Descreva aqui o que ele faz e qual problema resolve.", link: GITHUB },
-  { nome: "Projeto 2", texto: "Descreva aqui o que ele faz e qual problema resolve.", link: GITHUB },
-  { nome: "Projeto 3", texto: "Descreva aqui o que ele faz e qual problema resolve.", link: GITHUB },
+// Textos de exemplo: troque pelos seus projetos reais (e o href pelo link de cada um).
+const icone = "h-4 w-4 text-white"
+const projetos: BentoItem[] = [
+  {
+    title: "Projeto 1",
+    meta: "web",
+    description: "Descreva aqui o que ele faz e qual problema resolve.",
+    icon: <Globe className={icone} />,
+    status: "Em destaque",
+    tags: ["TypeScript", "Next.js"],
+    cta: "Ver no GitHub →",
+    href: GITHUB,
+    colSpan: 2,
+    hasPersistentHover: true,
+  },
+  {
+    title: "Projeto 2",
+    meta: "jogo",
+    description: "Descreva aqui o que ele faz e qual problema resolve.",
+    icon: <Gamepad2 className={icone} />,
+    status: "Projeto",
+    tags: ["Lua", "Roblox"],
+    cta: "Ver no GitHub →",
+    href: GITHUB,
+  },
+  {
+    title: "Projeto 3",
+    meta: "ferramenta",
+    description: "Descreva aqui o que ele faz e qual problema resolve.",
+    icon: <Cpu className={icone} />,
+    status: "Projeto",
+    tags: ["C++", "Assembly"],
+    cta: "Ver no GitHub →",
+    href: GITHUB,
+  },
+  {
+    title: "Projeto 4",
+    meta: "automação",
+    description: "Descreva aqui o que ele faz e qual problema resolve.",
+    icon: <Bot className={icone} />,
+    status: "Projeto",
+    tags: ["Python", "Bots"],
+    cta: "Ver no GitHub →",
+    href: GITHUB,
+    colSpan: 2,
+  },
 ]
 
 const gap = "mt-[clamp(80px,12vw,120px)]"
@@ -104,21 +148,9 @@ function Projetos() {
   return (
     <section id="projetos" className={gap}>
       <h2 className={h2}>Projetos</h2>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[30px]">
-        {projetos.map((p, i) => (
-          <article
-            key={p.nome}
-            className="cartao flex min-h-[260px] flex-col justify-between gap-[30px] bg-bone p-[30px] text-charcoal"
-          >
-            <div>
-              <h3 className="mb-3 text-[1.875rem] font-normal leading-tight text-ink">{p.nome}</h3>
-              <p>{p.texto}</p>
-            </div>
-            <a href={p.link} target="_blank" rel="noopener" className="text-ink">
-              Ver o projeto {i + 1} no GitHub<span className="sr-only"> (abre em nova aba)</span>
-            </a>
-          </article>
-        ))}
+      {/* -mx-4 anula o p-4 do componente, para alinhar com o título */}
+      <div className="-mx-4">
+        <BentoGrid items={projetos} />
       </div>
     </section>
   )
