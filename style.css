@@ -6,14 +6,17 @@
   --suave: #4a5868;
   --linha: #9fb0c2;
   --azul: #2b5fa8;
-  --verde: #22884f;
+  --verde: #1b6e40;
   --vermelho: #b8402f;
   --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --texto: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; color-scheme: light; -webkit-text-size-adjust: 100%; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   margin: 0;
   background: var(--fundo);
   color: var(--tinta);
@@ -35,7 +38,7 @@ a { color: inherit; }
 .logo { font-weight: 800; font-size: 1.25rem; text-decoration: none; letter-spacing: -.01em; }
 .logo span { font-family: var(--mono); font-weight: 500; color: var(--azul); }
 .topo nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.topo nav a { text-decoration: none; color: var(--suave); font-size: .95rem; padding: 2px 0; border-bottom: 2px solid transparent; }
+.topo nav a { text-decoration: none; color: var(--suave); font-size: .95rem; padding: 10px 2px; border-bottom: 2px solid transparent; }
 .topo nav a:hover { color: var(--tinta); border-bottom-color: var(--azul); }
 
 main { width: min(1040px, 100% - 40px); margin: 0 auto; padding-bottom: 20px; }
@@ -69,25 +72,28 @@ h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; margin-bottom: 8px
 
 /* início */
 .inicio { margin-top: 56px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
-.inicio h1 { font-size: clamp(3rem, 8.5vw, 6.2rem); font-weight: 800; line-height: .96; letter-spacing: -.045em; }
-.lead { margin: 24px 0 28px; max-width: 34ch; font-size: 1.2rem; color: var(--suave); }
+.inicio h1 { font-size: clamp(3rem, 8.5vw, 6.2rem); font-weight: 800; line-height: .96; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: break-word; }
+.lead { margin: 24px 0 28px; max-width: 34ch; font-size: 1.2rem; color: var(--suave); text-wrap: pretty; }
 .botoes { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn {
   display: inline-block; text-decoration: none; font-weight: 700; font-size: .98rem;
   padding: 12px 22px; border: 2px solid var(--tinta); border-radius: 3px;
   background: var(--tinta); color: var(--painel);
-  transition: background .15s, color .15s;
+  transition: background-color .15s, color .15s, border-color .15s, scale .12s;
 }
-.btn:hover { background: var(--azul); border-color: var(--azul); }
+.btn:active { scale: .96; }
 .btn.vazio { background: transparent; color: var(--tinta); }
-.btn.vazio:hover { background: var(--tinta); color: var(--painel); border-color: var(--tinta); }
+@media (hover: hover) {
+  .btn:hover { background: var(--azul); border-color: var(--azul); }
+  .btn.vazio:hover { background: var(--tinta); color: var(--painel); border-color: var(--tinta); }
+}
 
 /* listagem de código */
 .listagem { font-family: var(--mono); font-size: .88rem; line-height: 1.9; margin: 0; padding: 14px 0; list-style: none; }
 .listagem li { display: grid; grid-template-columns: 62px 1fr; }
 .listagem .end { color: var(--suave); text-align: right; padding-right: 16px; border-right: 1px solid var(--linha); user-select: none; }
 .listagem .cod { padding-left: 16px; }
-.listagem a { text-decoration: none; }
+.listagem a { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; }
 .listagem a:hover { background: var(--barra); }
 .rot { color: var(--azul); font-weight: 700; }
 .ins { color: var(--vermelho); }
@@ -117,3 +123,6 @@ footer { width: min(1040px, 100% - 40px); margin: 72px auto 0; padding: 20px 0 3
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* texto só para leitores de tela */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
