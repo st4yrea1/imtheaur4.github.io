@@ -119,20 +119,40 @@ function Projetos() {
   )
 }
 
-function Contato() {
+function Rodape() {
   return (
-    <section id="contato" className={gap}>
-      <h2 className={h2}>Contato</h2>
-      <p className="mb-[30px] max-w-[40ch]">Me chame para falar sobre o seu projeto.</p>
+    <footer
+      id="contato"
+      data-escuro
+      className="relative isolate mt-[clamp(80px,12vw,120px)] flex min-h-[90svh] flex-col justify-end overflow-hidden bg-[#08080b] px-gutter pb-gutter pt-[90px] text-white"
+    >
+      <GlassFold
+        color1="#4a4d5c"
+        color2="#08080b"
+        color3="#ece7d9"
+        speed={0.45}
+        scale={1.15}
+        noise={0.12}
+        className="absolute inset-0 -z-10 -scale-y-100"
+      />
+      <h2 className="texto-sobre-shader mb-[30px] text-[1.875rem] font-normal leading-tight tracking-[-.01em]">
+        Contato
+      </h2>
+      <p className="texto-sobre-shader mb-[30px] max-w-[40ch] text-white/85">
+        Me chame para falar sobre o seu projeto.
+      </p>
       <a
         href={GITHUB}
         target="_blank"
         rel="noopener"
-        className={cn("font-display text-[clamp(2rem,7vw,4.5rem)] leading-[1.1] tracking-[-.02em]")}
+        className={cn(
+          "texto-sobre-shader w-fit font-display text-[clamp(2rem,7vw,4.5rem)] leading-[1.1] tracking-[-.02em] text-white"
+        )}
       >
         github.com/st4yrea1<span className="sr-only"> (abre em nova aba)</span>
       </a>
-    </section>
+      <p className="texto-sobre-shader mt-[60px] text-[.9rem] text-white/80">© {new Date().getFullYear()} aur4</p>
+    </footer>
   )
 }
 
@@ -150,11 +170,8 @@ export default function App() {
         <Capa />
         <Areas />
         <Projetos />
-        <Contato />
       </main>
-      <footer className="px-gutter pb-[30px] pt-[clamp(80px,12vw,120px)] text-[.9rem]">
-        © {new Date().getFullYear()} aur4
-      </footer>
+      <Rodape />
     </>
   )
 }
