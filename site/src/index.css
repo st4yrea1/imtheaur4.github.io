@@ -15,12 +15,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--color-paper);
-    color: var(--color-charcoal);
+    background: #08080b;
+    color: #fff;
     font-family: var(--font-sans);
     font-size: 1.125rem;
     line-height: 1.9;
@@ -38,8 +38,8 @@
     text-decoration-thickness: 1px;
   }
   a:hover { text-decoration-thickness: 2px; }
-  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
-  [data-escuro] :focus-visible { outline-color: #fff; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .cartao :focus-visible { outline-color: var(--color-ink); }
   section[id] { scroll-margin-top: 20px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
