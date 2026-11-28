@@ -2,13 +2,15 @@ import { useEffect, useState, type CSSProperties } from "react"
 import { ArrowDown } from "lucide-react"
 import { GlassFold } from "@/components/ui/glass-fold"
 import { ProjetosCards, type Projeto } from "@/components/projetos-cards"
+import { TextoDecodifica } from "@/components/texto-decodifica"
+import { HexScanner } from "@/components/hex-scanner"
 import { cn } from "@/lib/utils"
 
 const GITHUB = "https://github.com/st4yrea1"
 
 const areas = [
   { nome: "Programação", texto: "Desenvolvimento web, automações e bots.", tecnologias: "TypeScript, Next.js, Python, Go" },
-  { nome: "Engenharia reversa", texto: "Análise de binários e depuração.", tecnologias: "C, C++, Assembly, x64dbg" },
+  { nome: "Engenharia reversa", texto: "Análise de binários e depuração.", tecnologias: "C, C++, Assembly, x64dbg", hex: true },
 ]
 
 // Projetos por vir. Quando um ficar pronto: troque o nome e a descrição, tire o `status`,
@@ -67,15 +69,63 @@ function useSecaoAtiva(ids: string[]) {
   return ativa
 }
 
-/** Um único shader fixo atrás da página inteira, com um véu escuro para o texto ler bem. */
+const VELOCIDADE_BASE = 0.45
+
+/**
+ * Um único shader fixo atrás da página inteira, com um véu escuro para o texto ler bem.
+ * Ele acelera enquanto você rola e volta devagar ao ritmo normal.
+ */
 function Fundo() {
+  const [velocidade, setVelocidade] = useState(VELOCIDADE_BASE)
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    let ultimoY = window.scrollY
+    let ultimoT = performance.now()
+    let impulso = 0
+    let atual = VELOCIDADE_BASE
+    let quadro = 0
+    let rodando = false
+
+    const passo = () => {
+      impulso *= 0.94 // o impulso some aos poucos
+      atual += (VELOCIDADE_BASE + impulso - atual) * 0.15
+      setVelocidade(Math.round(atual * 100) / 100)
+      if (impulso > 0.01 || Math.abs(atual - VELOCIDADE_BASE) > 0.01) {
+        quadro = requestAnimationFrame(passo)
+      } else {
+        rodando = false
+        setVelocidade(VELOCIDADE_BASE)
+      }
+    }
+
+    const aoRolar = () => {
+      const agora = performance.now()
+      const pixelsPorMs = Math.abs(window.scrollY - ultimoY) / Math.max(agora - ultimoT, 1)
+      ultimoY = window.scrollY
+      ultimoT = agora
+      impulso = Math.min(Math.max(impulso, pixelsPorMs * 0.5), 1.8)
+      if (!rodando) {
+        rodando = true
+        quadro = requestAnimationFrame(passo)
+      }
+    }
+
+    window.addEventListener("scroll", aoRolar, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", aoRolar)
+      cancelAnimationFrame(quadro)
+    }
+  }, [])
+
   return (
     <div aria-hidden="true" className="fixed inset-x-0 top-0 -z-10 h-lvh bg-[#08080b]">
       <GlassFold
         color1="#4a4d5c"
         color2="#08080b"
         color3="#ece7d9"
-        speed={0.45}
+        speed={velocidade}
         scale={1}
         noise={0.12}
         className="absolute inset-0"
@@ -128,7 +178,7 @@ function Capa({ rolou }: { rolou: boolean }) {
         className="entra -ml-[.04em] font-display text-[clamp(7rem,34vw,28rem)] font-normal leading-[.86] tracking-[-.02em] text-white"
         style={{ fontOpticalSizing: "none", fontVariationSettings: '"opsz" 24', ...atraso(200) }}
       >
-        aur4
+        <TextoDecodifica texto="aur4" atrasoMs={300} />
       </h1>
       <p style={atraso(450)} className="entra texto-sobre-shader mt-[30px] text-[1.875rem] leading-tight">
         Software Developer
@@ -173,6 +223,7 @@ function Areas() {
           <div>
             <p className="texto-sobre-shader max-w-[60ch] text-pretty text-white/85">{a.texto}</p>
             <p className="texto-sobre-shader mt-1.5 text-white">{a.tecnologias}</p>
+            {a.hex && <HexScanner className="mt-6" />}
           </div>
         </article>
       ))}

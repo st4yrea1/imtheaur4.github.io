@@ -1,4 +1,12 @@
+import type { PointerEvent } from "react"
 import { ArrowUpRight } from "lucide-react"
+
+/** Guarda onde o mouse está dentro do cartão, para o halo de luz seguir. */
+function seguirMouse(e: PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`)
+  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`)
+}
 
 export interface Projeto {
   nome: string
@@ -17,7 +25,12 @@ export function ProjetosCards({ projetos }: { projetos: Projeto[] }) {
       {projetos.map((p) => {
         const conteudo = (
           <>
-            <span className="block">
+            {/* halo de luz que acompanha o mouse; só decoração */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none [background:radial-gradient(240px_circle_at_var(--mx,50%)_var(--my,50%),rgb(255_255_255/0.14),transparent_70%)]"
+            />
+            <span className="relative block">
               <span className="flex items-start justify-between gap-4">
                 <h3 className="texto-sobre-shader font-display text-[1.75rem] font-normal leading-tight tracking-[-.01em]">
                   {p.nome}
@@ -36,7 +49,7 @@ export function ProjetosCards({ projetos }: { projetos: Projeto[] }) {
             </span>
 
             {(p.status || p.tecnologias?.length) && (
-              <span className="texto-sobre-shader flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-white/60">
+              <span className="texto-sobre-shader relative flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-white/60">
                 <span>{p.status}</span>
                 <span>{p.tecnologias?.join(", ")}</span>
               </span>
@@ -45,7 +58,7 @@ export function ProjetosCards({ projetos }: { projetos: Projeto[] }) {
         )
 
         const caixa =
-          "flex min-h-[200px] flex-col justify-between gap-8 border border-white/15 bg-black/40 p-6 text-white no-underline"
+          "group relative flex min-h-[200px] flex-col justify-between gap-8 overflow-hidden border border-white/15 bg-black/40 p-6 text-white no-underline"
 
         return (
           <li key={p.nome} className="flex">
@@ -54,13 +67,16 @@ export function ProjetosCards({ projetos }: { projetos: Projeto[] }) {
                 href={p.href}
                 target="_blank"
                 rel="noopener"
-                className={`${caixa} group w-full transition-colors duration-200 hover:border-white/45 focus-visible:border-white/45`}
+                onPointerMove={seguirMouse}
+                className={`${caixa} w-full transition-colors duration-200 hover:border-white/45 focus-visible:border-white/45`}
               >
                 {conteudo}
                 <span className="sr-only"> (abre em nova aba)</span>
               </a>
             ) : (
-              <div className={`${caixa} w-full`}>{conteudo}</div>
+              <div onPointerMove={seguirMouse} className={`${caixa} w-full`}>
+                {conteudo}
+              </div>
             )}
           </li>
         )
