@@ -32,6 +32,7 @@
 
   <main id="conteudo">
     <section id="inicio" class="capa">
+      <canvas class="fundo" aria-hidden="true" data-glass-fold data-color1="#4a4d5c" data-color2="#08080b" data-color3="#ece7d9" data-speed="0.45" data-scale="1" data-noise="0.12"></canvas>
       <h1 translate="no">aur4</h1>
       <p class="cargo">Software Developer</p>
       <p class="lead">Escrevo código, construo ferramentas e transformo ideias em projetos reais.</p>
@@ -108,6 +109,7 @@
   </main>
 
   <footer>© <span id="ano"></span> aur4</footer>
+  <script src="glass-fold.js" defer></script>
   <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
 </body>
 </html>
