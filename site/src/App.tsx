@@ -21,7 +21,11 @@ const projetos: Projeto[] = [
     descricao: "Aplicativo de agendamento de serviços para barbeiros.",
     status: "Aplicativo",
   },
-  { nome: "Projeto 3", descricao: "Mais detalhes em breve.", status: "Em breve" },
+  {
+    nome: "Pratyo",
+    descricao: "Plataforma para restaurantes criarem o site, montarem o cardápio e receberem pedidos por Pix.",
+    status: "Plataforma web",
+  },
 ]
 
 const gap = "mt-[clamp(80px,12vw,120px)]"
