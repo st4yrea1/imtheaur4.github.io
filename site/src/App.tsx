@@ -1,41 +1,19 @@
 import { GlassFold } from "@/components/ui/glass-fold"
-import { ProjetosLista, type Projeto } from "@/components/projetos-lista"
+import { ProjetosCards, type Projeto } from "@/components/projetos-cards"
 
 const GITHUB = "https://github.com/st4yrea1"
 
 const areas = [
   { nome: "Programação", texto: "Desenvolvimento web, automações e bots.", tecnologias: "TypeScript, Next.js, Python, Go" },
   { nome: "Engenharia reversa", texto: "Análise de binários e depuração.", tecnologias: "C, C++, Assembly, x64dbg" },
-  { nome: "Jogos", texto: "Criação de jogos e sistemas interativos.", tecnologias: "Lua, Roblox, Unity" },
-  { nome: "Marketing digital", texto: "Criativos, copy e funis de venda.", tecnologias: "Copywriting, tráfego pago" },
 ]
 
-// Textos de exemplo: troque pelos seus projetos reais (nome, frase, tecnologias e link).
+// Projetos por vir. Quando um ficar pronto: troque o nome e a descrição, tire o `status`,
+// e coloque o link em `href` (aí o cartão inteiro vira um link para o projeto).
 const projetos: Projeto[] = [
-  {
-    nome: "Projeto 1",
-    descricao: "Descreva aqui o que ele faz e qual problema resolve.",
-    tecnologias: ["TypeScript", "Next.js"],
-    href: GITHUB,
-  },
-  {
-    nome: "Projeto 2",
-    descricao: "Descreva aqui o que ele faz e qual problema resolve.",
-    tecnologias: ["Lua", "Roblox"],
-    href: GITHUB,
-  },
-  {
-    nome: "Projeto 3",
-    descricao: "Descreva aqui o que ele faz e qual problema resolve.",
-    tecnologias: ["C++", "Assembly"],
-    href: GITHUB,
-  },
-  {
-    nome: "Projeto 4",
-    descricao: "Descreva aqui o que ele faz e qual problema resolve.",
-    tecnologias: ["Python", "Bots"],
-    href: GITHUB,
-  },
+  { nome: "Projeto 1", descricao: "Mais detalhes em breve.", status: "Em breve" },
+  { nome: "Projeto 2", descricao: "Mais detalhes em breve.", status: "Em breve" },
+  { nome: "Projeto 3", descricao: "Mais detalhes em breve.", status: "Em breve" },
 ]
 
 const gap = "mt-[clamp(80px,12vw,120px)]"
@@ -127,7 +105,7 @@ function Projetos() {
   return (
     <section id="projetos" className={gap}>
       <h2 className={h2}>Projetos</h2>
-      <ProjetosLista projetos={projetos} />
+      <ProjetosCards projetos={projetos} />
     </section>
   )
 }
