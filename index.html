@@ -3,138 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07080c">
+  <meta name="theme-color" content="#d9e0e8">
   <title>Portfólio aur4</title>
   <meta name="description" content="Portfólio de aur4 — Software Developer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a href="#conteudo" class="skip">Pular para o conteúdo</a>
 
-  <header class="topbar">
-    <a class="logo" href="#inicio" aria-label="aur4 — início"><span class="glyph">&lt;/&gt;</span>aur4</a>
+  <header class="topo">
+    <a class="logo" href="#inicio" aria-label="aur4, voltar ao início"><span>0x</span>aur4</a>
     <nav aria-label="Principal">
-      <a href="#inicio">Início</a>
-      <a href="#areas">Áreas</a>
+      <a href="#areas">Áreas de atuação</a>
       <a href="#projetos">Projetos</a>
       <a href="#contato">Contato</a>
     </nav>
   </header>
 
   <main id="conteudo">
-    <section id="inicio" class="hero">
-      <p class="eyebrow reveal">&gt; olá, eu sou o aur4</p>
-      <h1 class="reveal">Software<br>Developer</h1>
-      <p class="lead reveal">Escrevo código, construo ferramentas e transformo ideias em projetos reais.</p>
-      <div class="cta reveal">
-        <a class="btn" href="#areas">Conheça meu trabalho</a>
-        <a class="btn ghost" href="#contato">Falar comigo</a>
+    <section id="inicio" class="inicio">
+      <div>
+        <h1>Software Developer</h1>
+        <p class="lead">Escrevo código, construo ferramentas e transformo ideias em projetos reais.</p>
+        <div class="botoes">
+          <a class="btn" href="#areas">Conheça meu trabalho</a>
+          <a class="btn vazio" href="#contato">Falar comigo</a>
+        </div>
+      </div>
+
+      <div class="janela" aria-label="Índice do site">
+        <div class="titulo">aur4.exe — listagem</div>
+        <ol class="listagem">
+          <li><span class="end">0000</span><span class="cod"><span class="rot">main:</span></span></li>
+          <li><span class="end">0001</span><span class="cod">&nbsp;&nbsp;<span class="ins">call</span> <a href="#areas">areas_de_atuacao</a></span></li>
+          <li><span class="end">0002</span><span class="cod">&nbsp;&nbsp;<span class="ins">call</span> <a href="#projetos">projetos</a></span></li>
+          <li><span class="end">0003</span><span class="cod">&nbsp;&nbsp;<span class="ins">call</span> <a href="#contato">contato</a></span></li>
+          <li><span class="end">0004</span><span class="cod">&nbsp;&nbsp;<span class="ins">ret</span> <span class="cmt">; obrigado pela visita</span></span></li>
+        </ol>
       </div>
     </section>
 
-    <section id="areas">
-      <h2 class="reveal">Áreas de atuação</h2>
-      <p class="sub reveal">No que eu trabalho no dia a dia.</p>
-      <div class="grid">
-        <article class="card reveal">
-          <div class="icone" aria-hidden="true">{ }</div>
-          <h3>Programação</h3>
-          <p>Desenvolvimento web, automações e bots.</p>
-          <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>Python</li><li>Go</li></ul>
+    <section id="areas" class="bloco verde">
+      <h2>Áreas de atuação</h2>
+      <p class="sub">No que eu trabalho no dia a dia.</p>
+      <div class="grade">
+        <article class="janela">
+          <div class="titulo">programacao</div>
+          <div class="corpo">
+            <h3>Programação</h3>
+            <p>Desenvolvimento web, automações e bots.</p>
+            <ul class="etiquetas"><li>TypeScript</li><li>Next.js</li><li>Python</li><li>Go</li></ul>
+          </div>
         </article>
-        <article class="card reveal">
-          <div class="icone" aria-hidden="true">0x</div>
-          <h3>Engenharia reversa</h3>
-          <p>Análise de binários e depuração.</p>
-          <ul class="tags"><li>C</li><li>C++</li><li>Assembly</li><li>x64dbg</li></ul>
+        <article class="janela">
+          <div class="titulo">engenharia_reversa</div>
+          <div class="corpo">
+            <h3>Engenharia reversa</h3>
+            <p>Análise de binários e depuração.</p>
+            <ul class="etiquetas"><li>C</li><li>C++</li><li>Assembly</li><li>x64dbg</li></ul>
+          </div>
         </article>
-        <article class="card reveal">
-          <div class="icone" aria-hidden="true">▶</div>
-          <h3>Jogos</h3>
-          <p>Criação de jogos e sistemas interativos.</p>
-          <ul class="tags"><li>Lua</li><li>Roblox</li><li>Unity</li></ul>
+        <article class="janela">
+          <div class="titulo">jogos</div>
+          <div class="corpo">
+            <h3>Jogos</h3>
+            <p>Criação de jogos e sistemas interativos.</p>
+            <ul class="etiquetas"><li>Lua</li><li>Roblox</li><li>Unity</li></ul>
+          </div>
         </article>
-        <article class="card reveal">
-          <div class="icone" aria-hidden="true">%</div>
-          <h3>Marketing digital</h3>
-          <p>Criativos, copy e funis de venda.</p>
-          <ul class="tags"><li>Copywriting</li><li>Tráfego pago</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <section id="projetos">
-      <h2 class="reveal">Projetos</h2>
-      <p class="sub reveal">Alguns trabalhos que eu fiz.</p>
-      <div class="grid">
-        <article class="card reveal">
-          <div class="icone" aria-hidden="true">01</div>
-          <h3>Projeto 1</h3>
-          <p>Descreva aqui o que ele faz e qual problema resolve.</p>
-          <a class="mais" href="https://github.com/st4yrea1" target="_blank" rel="noopener">Ver no GitHub →</a>
-        </article>
-        <article class="card reveal">
-          <div class="icone" aria-hidden="true">02</div>
-          <h3>Projeto 2</h3>
-          <p>Descreva aqui o que ele faz e qual problema resolve.</p>
-          <a class="mais" href="https://github.com/st4yrea1" target="_blank" rel="noopener">Ver no GitHub →</a>
-        </article>
-        <article class="card reveal">
-          <div class="icone" aria-hidden="true">03</div>
-          <h3>Projeto 3</h3>
-          <p>Descreva aqui o que ele faz e qual problema resolve.</p>
-          <a class="mais" href="https://github.com/st4yrea1" target="_blank" rel="noopener">Ver no GitHub →</a>
+        <article class="janela">
+          <div class="titulo">marketing_digital</div>
+          <div class="corpo">
+            <h3>Marketing digital</h3>
+            <p>Criativos, copy e funis de venda.</p>
+            <ul class="etiquetas"><li>Copywriting</li><li>Tráfego pago</li></ul>
+          </div>
         </article>
       </div>
     </section>
 
-    <section id="contato">
-      <div class="contato-box reveal">
-        <h2>Vamos conversar?</h2>
-        <p>Me chame para falar sobre o seu projeto.</p>
-        <div class="cta">
-          <a class="btn" href="https://github.com/st4yrea1" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn ghost" href="#" target="_blank" rel="noopener">Discord</a>
+    <section id="projetos" class="bloco">
+      <h2>Projetos</h2>
+      <p class="sub">Alguns trabalhos que eu fiz.</p>
+      <div class="grade">
+        <article class="janela">
+          <div class="titulo">projeto_1</div>
+          <div class="corpo">
+            <h3>Projeto 1</h3>
+            <p>Descreva aqui o que ele faz e qual problema resolve.</p>
+            <a class="mais" href="https://github.com/st4yrea1" target="_blank" rel="noopener">Ver no GitHub</a>
+          </div>
+        </article>
+        <article class="janela">
+          <div class="titulo">projeto_2</div>
+          <div class="corpo">
+            <h3>Projeto 2</h3>
+            <p>Descreva aqui o que ele faz e qual problema resolve.</p>
+            <a class="mais" href="https://github.com/st4yrea1" target="_blank" rel="noopener">Ver no GitHub</a>
+          </div>
+        </article>
+        <article class="janela">
+          <div class="titulo">projeto_3</div>
+          <div class="corpo">
+            <h3>Projeto 3</h3>
+            <p>Descreva aqui o que ele faz e qual problema resolve.</p>
+            <a class="mais" href="https://github.com/st4yrea1" target="_blank" rel="noopener">Ver no GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contato" class="bloco">
+      <div class="janela contato">
+        <div class="titulo">contato</div>
+        <div class="corpo">
+          <h2>Vamos conversar?</h2>
+          <p>Me chame para falar sobre o seu projeto.</p>
+          <div class="botoes">
+            <a class="btn" href="https://github.com/st4yrea1" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn vazio" href="#" target="_blank" rel="noopener">Discord</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>© <span id="ano"></span> aur4 · feito com código</footer>
-
-  <script>
-    document.getElementById('ano').textContent = new Date().getFullYear();
-
-    // aparecer ao rolar
-    var itens = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.12 });
-      itens.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
-    } else {
-      itens.forEach(function (el) { el.classList.add('visivel'); });
-    }
-
-    // brilho que segue o mouse nos cards
-    document.querySelectorAll('.card').forEach(function (c) {
-      c.addEventListener('pointermove', function (e) {
-        var r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-
-    // destaca o item do menu da seção atual
-    var links = document.querySelectorAll('.topbar nav a');
-    var secoes = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
-    window.addEventListener('scroll', function () {
-      var y = window.scrollY + 140, atual = 0;
-      secoes.forEach(function (s, i) { if (s && s.offsetTop <= y) atual = i; });
-      links.forEach(function (a, i) { a.classList.toggle('ativo', i === atual); });
-    }, { passive: true });
-  </script>
+  <footer>© <span id="ano"></span> aur4</footer>
+  <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
 </body>
 </html>
