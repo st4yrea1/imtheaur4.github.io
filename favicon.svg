@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#08080b"/>
+  <path d="M0 46 C 16 36, 34 52, 64 34" fill="none" stroke="#ece7d9" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M0 54 C 20 44, 40 60, 64 44" fill="none" stroke="#ece7d9" stroke-opacity=".2" stroke-width="1.5"/>
+  <text x="32" y="45" font-family="Bodoni Moda, Georgia, 'Times New Roman', serif" font-size="40" text-anchor="middle" fill="#fff">a</text>
+</svg>

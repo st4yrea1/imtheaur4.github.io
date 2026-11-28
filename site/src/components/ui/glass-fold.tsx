@@ -18,6 +18,12 @@ export interface GlassFoldProps {
   /** Film grain, 0 to 0.5. */
   noise?: number
   className?: string
+  /**
+   * Opcional: posição do ponteiro (x e y de 0 a 1, y de baixo para cima).
+   * É lida a cada quadro, então mexer nela não re-renderiza nada.
+   * As dobras se curvam perto do ponteiro.
+   */
+  pointer?: { current: { x: number; y: number; active: boolean } }
 }
 
 const VERTEX = `
@@ -39,6 +45,8 @@ const FRAGMENT = `
   uniform float u_scale;
   uniform float u_noise;
   uniform vec2 u_resolution;
+  uniform vec2 u_mouse;
+  uniform float u_mouseOn;
   varying vec2 vUv;
 
   float grain(vec2 st) {
@@ -62,7 +70,11 @@ const FRAGMENT = `
   // that catches the light and thins out to nothing behind it; panes screen
   // over one another, so overlaps get brighter instead of darker.
   vec3 shade(vec2 uv, float time) {
-    vec2 q = rot(0.6) * centered(uv) * 2.0 * u_scale;
+    // perto do ponteiro o espaço se curva, como uma lente empurrando as dobras
+    vec2 c = centered(uv);
+    vec2 d = c - centered(u_mouse);
+    c += d / (length(d) + 0.0001) * exp(-dot(d, d) * 14.0) * 0.1 * u_mouseOn;
+    vec2 q = rot(0.6) * c * 2.0 * u_scale;
     float t = time * 0.6;
     float pixel = 2.0 * u_scale / max(u_resolution.y, 1.0);
 
@@ -130,12 +142,13 @@ export function GlassFold({
   scale = 1,
   noise = 0.12,
   className,
+  pointer,
 }: GlassFoldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   // the draw loop reads the latest props from here, so changing one never
   // rebuilds the WebGL program
-  const props = useRef({ color1, color2, color3, speed, scale, noise })
-  props.current = { color1, color2, color3, speed, scale, noise }
+  const props = useRef({ color1, color2, color3, speed, scale, noise, pointer })
+  props.current = { color1, color2, color3, speed, scale, noise, pointer }
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -169,6 +182,8 @@ export function GlassFold({
       scale: uniform("u_scale"),
       noise: uniform("u_noise"),
       resolution: uniform("u_resolution"),
+      mouse: uniform("u_mouse"),
+      mouseOn: uniform("u_mouseOn"),
     }
 
     const resize = () => {
@@ -185,9 +200,21 @@ export function GlassFold({
     let elapsed = 0
     let last: number | null = null
     let frame = 0
+    // ponteiro suavizado: segue o mouse com atraso, e a lente liga/desliga devagar
+    let mx = 0.5
+    let my = 0.5
+    let mouseOn = 0
 
     const draw = (now: number) => {
       const p = props.current
+      const ponteiro = p.pointer?.current
+      if (ponteiro) {
+        mouseOn += ((ponteiro.active ? 1 : 0) - mouseOn) * 0.08
+        mx += (ponteiro.x - mx) * 0.12
+        my += (ponteiro.y - my) * 0.12
+      }
+      gl.uniform2f(u.mouse, mx, my)
+      gl.uniform1f(u.mouseOn, mouseOn)
       // accumulate speed over time, so changing it never makes the pattern jump
       if (last !== null) elapsed += Math.min((now - last) / 1000, 0.1) * p.speed
       last = now

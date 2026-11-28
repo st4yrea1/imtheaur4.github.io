@@ -1,5 +1,6 @@
 import type { PointerEvent } from "react"
 import { ArrowUpRight } from "lucide-react"
+import { Revela } from "@/components/revela"
 
 /** Guarda onde o mouse está dentro do cartão, para o halo de luz seguir. */
 function seguirMouse(e: PointerEvent<HTMLElement>) {
@@ -22,7 +23,7 @@ export interface Projeto {
 export function ProjetosCards({ projetos }: { projetos: Projeto[] }) {
   return (
     <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
-      {projetos.map((p) => {
+      {projetos.map((p, i) => {
         const conteudo = (
           <>
             {/* halo de luz que acompanha o mouse; só decoração */}
@@ -61,7 +62,7 @@ export function ProjetosCards({ projetos }: { projetos: Projeto[] }) {
           "group relative flex min-h-[200px] flex-col justify-between gap-8 overflow-hidden border border-white/15 bg-black/40 p-6 text-white no-underline"
 
         return (
-          <li key={p.nome} className="flex">
+          <Revela as="li" key={p.nome} atraso={i * 110} className="flex">
             {p.href ? (
               <a
                 href={p.href}
@@ -78,7 +79,7 @@ export function ProjetosCards({ projetos }: { projetos: Projeto[] }) {
                 {conteudo}
               </div>
             )}
-          </li>
+          </Revela>
         )
       })}
     </ul>

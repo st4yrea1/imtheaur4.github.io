@@ -1,9 +1,11 @@
-import { useEffect, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { ArrowDown } from "lucide-react"
 import { GlassFold } from "@/components/ui/glass-fold"
 import { ProjetosCards, type Projeto } from "@/components/projetos-cards"
 import { TextoDecodifica } from "@/components/texto-decodifica"
 import { HexScanner } from "@/components/hex-scanner"
+import { Revela } from "@/components/revela"
+import { EnderecoMemoria } from "@/components/endereco-memoria"
 import { cn } from "@/lib/utils"
 
 const GITHUB = "https://github.com/st4yrea1"
@@ -34,13 +36,25 @@ const projetos: Projeto[] = [
 ]
 
 const gap = "mt-[clamp(80px,12vw,120px)]"
-const h2 = "texto-sobre-shader mb-[30px] text-[1.875rem] font-normal leading-tight tracking-[-.01em] text-white"
 const link = "texto-sobre-shader py-2.5 text-white"
+const displayFino = { fontOpticalSizing: "none", fontVariationSettings: '"opsz" 24' } as CSSProperties
 
 const SECOES = ["inicio", "areas", "projetos", "contato"]
 
 /** Atraso da animação de entrada (ver .entra em index.css). */
 const atraso = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties
+
+/** Título de seção: Bodoni, e se decodifica quando entra na tela. */
+function Titulo({ children }: { children: string }) {
+  return (
+    <h2
+      style={displayFino}
+      className="texto-sobre-shader mb-[30px] font-display text-[clamp(2rem,4.5vw,3rem)] font-normal leading-tight tracking-[-.01em] text-white"
+    >
+      <TextoDecodifica texto={children} aoEntrar />
+    </h2>
+  )
+}
 
 /** true depois que a página rolou um pouco: o menu ganha fundo e o "role" some. */
 function useRolou(limite = 40) {
@@ -69,14 +83,46 @@ function useSecaoAtiva(ids: string[]) {
   return ativa
 }
 
+/**
+ * true quando a fonte Bodoni carregou (ou depois de 1,5 s, se não carregar).
+ * A capa espera isso para entrar, senão o nome gigante aparece numa fonte de reserva e troca.
+ */
+function useFonteCarregada() {
+  const [pronta, setPronta] = useState(false)
+  useEffect(() => {
+    let vivo = true
+    const liberar = () => vivo && setPronta(true)
+    const limite = window.setTimeout(liberar, 1500)
+    document.fonts.load('400 100px "Bodoni Moda"').then(liberar, liberar)
+    return () => {
+      vivo = false
+      window.clearTimeout(limite)
+    }
+  }, [])
+  return pronta
+}
+
 const VELOCIDADE_BASE = 0.45
+/** Escala das dobras de vidro em cada seção: o fundo muda de "textura" ao longo da página. */
+const ESCALA_POR_SECAO: Record<string, number> = { inicio: 1, areas: 1.3, projetos: 0.8, contato: 1.15 }
 
 /**
  * Um único shader fixo atrás da página inteira, com um véu escuro para o texto ler bem.
- * Ele acelera enquanto você rola e volta devagar ao ritmo normal.
+ * - acelera enquanto você rola e volta devagar ao ritmo normal;
+ * - muda de escala a cada seção;
+ * - as dobras se curvam perto do mouse (só com mouse, não em telas de toque).
  */
-function Fundo() {
+function Fundo({ secao }: { secao: string }) {
   const [velocidade, setVelocidade] = useState(VELOCIDADE_BASE)
+  const [escala, setEscala] = useState(1)
+  const ponteiro = useRef({ x: 0.5, y: 0.5, active: false })
+  const alvoEscala = useRef(1)
+  const acordar = useRef<() => void>(() => {})
+
+  useEffect(() => {
+    alvoEscala.current = ESCALA_POR_SECAO[secao] ?? 1
+    acordar.current()
+  }, [secao])
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -85,20 +131,36 @@ function Fundo() {
     let ultimoT = performance.now()
     let impulso = 0
     let atual = VELOCIDADE_BASE
+    let escalaAtual = 1
     let quadro = 0
     let rodando = false
 
     const passo = () => {
       impulso *= 0.94 // o impulso some aos poucos
       atual += (VELOCIDADE_BASE + impulso - atual) * 0.15
+      escalaAtual += (alvoEscala.current - escalaAtual) * 0.04
       setVelocidade(Math.round(atual * 100) / 100)
-      if (impulso > 0.01 || Math.abs(atual - VELOCIDADE_BASE) > 0.01) {
+      setEscala(Math.round(escalaAtual * 1000) / 1000)
+      const ocupado =
+        impulso > 0.01 ||
+        Math.abs(atual - VELOCIDADE_BASE) > 0.01 ||
+        Math.abs(escalaAtual - alvoEscala.current) > 0.003
+      if (ocupado) {
         quadro = requestAnimationFrame(passo)
       } else {
         rodando = false
         setVelocidade(VELOCIDADE_BASE)
+        setEscala(alvoEscala.current)
       }
     }
+
+    const despertar = () => {
+      if (!rodando) {
+        rodando = true
+        quadro = requestAnimationFrame(passo)
+      }
+    }
+    acordar.current = despertar
 
     const aoRolar = () => {
       const agora = performance.now()
@@ -106,15 +168,28 @@ function Fundo() {
       ultimoY = window.scrollY
       ultimoT = agora
       impulso = Math.min(Math.max(impulso, pixelsPorMs * 0.5), 1.8)
-      if (!rodando) {
-        rodando = true
-        quadro = requestAnimationFrame(passo)
-      }
+      despertar()
+    }
+
+    const mover = (e: PointerEvent) => {
+      ponteiro.current = { x: e.clientX / window.innerWidth, y: 1 - e.clientY / window.innerHeight, active: true }
+    }
+    const sair = () => {
+      ponteiro.current.active = false
     }
 
     window.addEventListener("scroll", aoRolar, { passive: true })
+    const comMouse = window.matchMedia("(pointer: fine)").matches
+    if (comMouse) {
+      window.addEventListener("pointermove", mover, { passive: true })
+      document.documentElement.addEventListener("pointerleave", sair)
+    }
+    despertar() // já começa indo para a escala da seção atual
+
     return () => {
       window.removeEventListener("scroll", aoRolar)
+      window.removeEventListener("pointermove", mover)
+      document.documentElement.removeEventListener("pointerleave", sair)
       cancelAnimationFrame(quadro)
     }
   }, [])
@@ -126,8 +201,9 @@ function Fundo() {
         color2="#08080b"
         color3="#ece7d9"
         speed={velocidade}
-        scale={1}
+        scale={escala}
         noise={0.12}
+        pointer={ponteiro}
         className="absolute inset-0"
       />
       <div className="absolute inset-0 bg-black/50" />
@@ -151,7 +227,12 @@ function Header({ rolou, ativa }: { rolou: boolean; ativa: string }) {
         rolou ? "bg-black/70 backdrop-blur-sm" : "bg-transparent"
       )}
     >
-      <a href="#inicio" translate="no" className={link + " no-underline hover:underline"}>
+      <a
+        href="#inicio"
+        translate="no"
+        style={displayFino}
+        className={link + " font-display text-[1.375rem] no-underline hover:underline"}
+      >
         aur4
       </a>
       <nav aria-label="Principal" className="flex gap-5 sm:gap-[30px]">
@@ -170,23 +251,25 @@ function Header({ rolou, ativa }: { rolou: boolean; ativa: string }) {
   )
 }
 
-function Capa({ rolou }: { rolou: boolean }) {
+function Capa({ rolou, pronta }: { rolou: boolean; pronta: boolean }) {
+  // enquanto a fonte não chega, a capa fica invisível; ao chegar, entra com a animação
+  const entra = pronta ? "entra" : "opacity-0"
   return (
     <section id="inicio" className="relative flex min-h-svh flex-col justify-end pb-gutter pt-[90px]">
       <h1
         translate="no"
-        className="entra -ml-[.04em] font-display text-[clamp(7rem,34vw,28rem)] font-normal leading-[.86] tracking-[-.02em] text-white"
-        style={{ fontOpticalSizing: "none", fontVariationSettings: '"opsz" 24', ...atraso(200) }}
+        className={cn(entra, "-ml-[.04em] font-display text-[clamp(7rem,34vw,28rem)] font-normal leading-[.86] tracking-[-.02em] text-white")}
+        style={{ ...displayFino, ...atraso(200) }}
       >
-        <TextoDecodifica texto="aur4" atrasoMs={300} />
+        <TextoDecodifica texto="aur4" atrasoMs={300} ativo={pronta} />
       </h1>
-      <p style={atraso(450)} className="entra texto-sobre-shader mt-[30px] text-[1.875rem] leading-tight">
+      <p style={atraso(450)} className={cn(entra, "texto-sobre-shader mt-[30px] text-[1.875rem] leading-tight")}>
         Software Developer
       </p>
-      <p style={atraso(600)} className="entra texto-sobre-shader mt-5 max-w-[34ch] text-pretty text-white/85">
+      <p style={atraso(600)} className={cn(entra, "texto-sobre-shader mt-5 max-w-[34ch] text-pretty text-white/85")}>
         Escrevo código, construo ferramentas e transformo ideias em projetos reais.
       </p>
-      <p style={atraso(750)} className="entra mt-5 flex flex-wrap gap-[30px]">
+      <p style={atraso(750)} className={cn(entra, "mt-5 flex flex-wrap gap-[30px]")}>
         <a href="#areas" className={link}>Conheça meu trabalho</a>
         <a href="#contato" className={link}>Falar comigo</a>
       </p>
@@ -199,7 +282,8 @@ function Capa({ rolou }: { rolou: boolean }) {
         tabIndex={rolou ? -1 : 0}
         style={atraso(1400)}
         className={cn(
-          "entra texto-sobre-shader absolute bottom-gutter right-0 hidden items-center gap-2 py-2.5 text-sm text-white/80 no-underline transition-opacity duration-500 hover:text-white sm:flex",
+          entra,
+          "texto-sobre-shader absolute bottom-gutter right-0 hidden items-center gap-2 py-2.5 text-sm text-white/80 no-underline transition-opacity duration-500 hover:text-white sm:flex",
           rolou && "pointer-events-none opacity-0"
         )}
       >
@@ -213,19 +297,26 @@ function Capa({ rolou }: { rolou: boolean }) {
 function Areas() {
   return (
     <section id="areas" className={gap}>
-      <h2 className={h2}>Áreas de atuação</h2>
-      {areas.map((a) => (
-        <article
+      <Titulo>Áreas de atuação</Titulo>
+      {areas.map((a, i) => (
+        <Revela
+          as="article"
           key={a.nome}
+          atraso={i * 120}
           className="mt-[60px] grid grid-cols-1 gap-x-[30px] gap-y-1.5 first-of-type:mt-0 md:grid-cols-[1fr_2fr]"
         >
-          <h3 className="texto-sobre-shader text-[1.875rem] font-normal leading-tight text-white">{a.nome}</h3>
+          <h3
+            style={displayFino}
+            className="texto-sobre-shader font-display text-[1.75rem] font-normal leading-tight tracking-[-.01em] text-white"
+          >
+            {a.nome}
+          </h3>
           <div>
             <p className="texto-sobre-shader max-w-[60ch] text-pretty text-white/85">{a.texto}</p>
             <p className="texto-sobre-shader mt-1.5 text-white">{a.tecnologias}</p>
             {a.hex && <HexScanner className="mt-6" />}
           </div>
-        </article>
+        </Revela>
       ))}
     </section>
   )
@@ -234,7 +325,7 @@ function Areas() {
 function Projetos() {
   return (
     <section id="projetos" className={gap}>
-      <h2 className={h2}>Projetos</h2>
+      <Titulo>Projetos</Titulo>
       <ProjetosCards projetos={projetos} />
     </section>
   )
@@ -243,16 +334,19 @@ function Projetos() {
 function Rodape() {
   return (
     <footer id="contato" className="mt-[clamp(80px,12vw,120px)] flex min-h-[90svh] flex-col justify-end px-gutter pb-gutter pt-[90px]">
-      <h2 className={h2}>Contato</h2>
-      <p className="texto-sobre-shader mb-[30px] max-w-[40ch] text-white/85">Me chame para falar sobre o seu projeto.</p>
-      <a
-        href={GITHUB}
-        target="_blank"
-        rel="noopener"
-        className="texto-sobre-shader w-fit font-display text-[clamp(2rem,7vw,4.5rem)] leading-[1.1] tracking-[-.02em] text-white"
-      >
-        github.com/st4yrea1<span className="sr-only"> (abre em nova aba)</span>
-      </a>
+      <Titulo>Contato</Titulo>
+      <Revela atraso={150}>
+        <p className="texto-sobre-shader mb-[30px] max-w-[40ch] text-white/85">Me chame para falar sobre o seu projeto.</p>
+        <a
+          href={GITHUB}
+          target="_blank"
+          rel="noopener"
+          style={displayFino}
+          className="texto-sobre-shader w-fit font-display text-[clamp(2rem,7vw,4.5rem)] leading-[1.1] tracking-[-.02em] text-white"
+        >
+          github.com/st4yrea1<span className="sr-only"> (abre em nova aba)</span>
+        </a>
+      </Revela>
       <p className="texto-sobre-shader mt-[60px] text-[.9rem] text-white/80">© {new Date().getFullYear()} aur4</p>
     </footer>
   )
@@ -261,10 +355,12 @@ function Rodape() {
 export default function App() {
   const rolou = useRolou()
   const ativa = useSecaoAtiva(SECOES)
+  const fontePronta = useFonteCarregada()
 
   return (
     <div className="relative isolate min-h-svh text-white">
-      <Fundo />
+      <Fundo secao={ativa} />
+      <EnderecoMemoria />
       <a
         href="#conteudo"
         className="absolute left-[-999px] z-30 bg-bone px-3.5 py-2 text-ink focus:left-gutter focus:top-3"
@@ -273,7 +369,7 @@ export default function App() {
       </a>
       <Header rolou={rolou} ativa={ativa} />
       <main id="conteudo" className="px-gutter">
-        <Capa rolou={rolou} />
+        <Capa rolou={rolou} pronta={fontePronta} />
         <Areas />
         <Projetos />
       </main>

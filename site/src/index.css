@@ -73,6 +73,20 @@
   animation-delay: var(--d, 0ms);
 }
 
+/* blocos que sobem de leve ao entrar na tela (ver <Revela />); o atraso vem de --d */
+.revela {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
+.revela.visivel {
+  opacity: 1;
+  transform: none;
+}
+
 /* a seta de "role" balança só 3 vezes e para */
 @keyframes balanca {
   0%, 100% { transform: translateY(0); }
@@ -85,6 +99,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .entra, .seta-balanca { animation: none; }
+  .revela { opacity: 1; transform: none; transition: none; }
 }
 
 /* sombra suave para ler texto sobre as linhas claras do shader */
