@@ -13,6 +13,15 @@
   --font-sans: "Inter", "Helvetica Neue", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --spacing-gutter: 30px;
+
+  /* variáveis do shadcn, no tema escuro do site */
+  --color-background: #08080b;
+  --color-foreground: #ffffff;
+  --color-card: #0e0e12;
+  --color-border: rgb(255 255 255 / 0.12);
+  --color-muted-foreground: rgb(255 255 255 / 0.65);
+  --color-secondary: #1a1a20;
+  --color-secondary-foreground: #ffffff;
 }
 
 @layer base {

@@ -1,5 +1,5 @@
 import { Bot, Cpu, Gamepad2, Globe } from "lucide-react"
-import { BentoGrid, type BentoItem } from "@/components/ui/bento-grid"
+import AnimatedCardStack, { type StackProject } from "@/components/ui/animate-card-animation"
 import { GlassFold } from "@/components/ui/glass-fold"
 
 const GITHUB = "https://github.com/st4yrea1"
@@ -11,51 +11,36 @@ const areas = [
   { nome: "Marketing digital", texto: "Criativos, copy e funis de venda.", tecnologias: "Copywriting, tráfego pago" },
 ]
 
-// Textos de exemplo: troque pelos seus projetos reais (e o href pelo link de cada um).
-const icone = "h-4 w-4 text-white"
-const projetos: BentoItem[] = [
+// Textos de exemplo: troque pelos seus projetos reais.
+// Quando tiver capturas de tela, coloque o arquivo em `site/public/` e use `image: "projeto.png"`.
+const projetos: StackProject[] = [
   {
     title: "Projeto 1",
-    meta: "web",
     description: "Descreva aqui o que ele faz e qual problema resolve.",
-    icon: <Globe className={icone} />,
-    status: "Em destaque",
+    icon: <Globe />,
     tags: ["TypeScript", "Next.js"],
-    cta: "Ver no GitHub →",
     href: GITHUB,
-    colSpan: 2,
-    hasPersistentHover: true,
   },
   {
     title: "Projeto 2",
-    meta: "jogo",
     description: "Descreva aqui o que ele faz e qual problema resolve.",
-    icon: <Gamepad2 className={icone} />,
-    status: "Projeto",
+    icon: <Gamepad2 />,
     tags: ["Lua", "Roblox"],
-    cta: "Ver no GitHub →",
     href: GITHUB,
   },
   {
     title: "Projeto 3",
-    meta: "ferramenta",
     description: "Descreva aqui o que ele faz e qual problema resolve.",
-    icon: <Cpu className={icone} />,
-    status: "Projeto",
+    icon: <Cpu />,
     tags: ["C++", "Assembly"],
-    cta: "Ver no GitHub →",
     href: GITHUB,
   },
   {
     title: "Projeto 4",
-    meta: "automação",
     description: "Descreva aqui o que ele faz e qual problema resolve.",
-    icon: <Bot className={icone} />,
-    status: "Projeto",
+    icon: <Bot />,
     tags: ["Python", "Bots"],
-    cta: "Ver no GitHub →",
     href: GITHUB,
-    colSpan: 2,
   },
 ]
 
@@ -148,10 +133,7 @@ function Projetos() {
   return (
     <section id="projetos" className={gap}>
       <h2 className={h2}>Projetos</h2>
-      {/* -mx-4 anula o p-4 do componente, para alinhar com o título */}
-      <div className="-mx-4">
-        <BentoGrid items={projetos} />
-      </div>
+      <AnimatedCardStack projects={projetos} />
     </section>
   )
 }
